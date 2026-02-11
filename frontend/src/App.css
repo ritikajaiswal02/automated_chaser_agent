@@ -1,0 +1,208 @@
+/* 🌐 Global reset & font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* 🌈 App background */
+body {
+  background: linear-gradient(120deg, #f5f7fa 0%, #e4ecf7 50%, #c7d2fe 100%);
+  color: #2c3e50;
+  min-height: 100vh;
+  transition: background 0.5s;
+}
+
+/* 🧭 Main container */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 32px 20px;
+  body {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #fbc2eb 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    transition: background 0.5s;
+    background-attachment: fixed;
+  }
+/* 🏷️ Dashboard title */
+.dashboard-title {
+  font-size: 2.7rem;
+  font-weight: 800;
+  margin-bottom: 36px;
+  color: #1f2937;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(60, 72, 100, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 📦 Section card */
+.section-card {
+  background: linear-gradient(120deg, #f8fafc 60%, #e0e7ff 100%);
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 32px rgba(60, 72, 100, 0.10);
+  transition: transform 0.22s cubic-bezier(.4,2,.6,1), box-shadow 0.22s cubic-bezier(.4,2,.6,1);
+  border: 1.5px solid #e0e7ff;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInCard 0.7s cubic-bezier(.4,2,.6,1);
+}
+
+.section-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(60, 72, 100, 0.16);
+  border-color: #a5b4fc;
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 🧾 Section heading */
+.section-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+  color: #3b82f6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 📄 Empty state */
+.empty-text {
+  font-size: 1.05rem;
+  color: #64748b;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+/* 📋 Task list */
+.task-list {
+  list-style: none;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+.task-item {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f1f5f9 80%, #e0e7ff 100%);
+  margin-bottom: 12px;
+  border-left: 4px solid #6366f1;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 2px 8px rgba(60, 72, 100, 0.04);
+  font-size: 1.01rem;
+  font-weight: 500;
+}
+
+.task-item:hover {
+  background: #e0e7ff;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.10);
+}
+
+/* 📝 Task title */
+.task-title {
+  font-weight: 600;
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+/* 📍 Task meta info */
+.task-meta {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ⏳ Loading & error */
+.status-text {
+  text-align: center;
+  margin-top: 80px;
+  font-size: 1.2rem;
+  color: #4b5563;
+  opacity: 0.85;
+}
+
+/* 🔄 Refresh button */
+.refresh-btn {
+  background: linear-gradient(90deg, #6366f1 60%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.18s, box-shadow 0.18s;
+  box-shadow: 0 2px 8px rgba(60, 72, 100, 0.08);
+  letter-spacing: 0.01em;
+}
+
+.refresh-btn:hover {
+  background: linear-gradient(90deg, #4338ca 60%, #1e40af 100%);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.12);
+}
+
+
+.sections-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+
+/* 📱 Responsive */
+@media (max-width: 900px) {
+  .dashboard-container {
+    padding: 24px 4vw;
+  }
+  .sections-wrapper {
+    flex-direction: column;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+  @media (max-width: 1200px) {
+    .dashboard-container {
+      padding: 32px 2vw 24px 2vw;
+    }
+    .sections-wrapper {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .dashboard-container {
+      padding: 18px 2vw 12px 2vw;
+    }
+    .sections-wrapper {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+    .section-card {
+      min-width: 90%;
+      flex-shrink: 0;
+      padding: 16px 8px;
+    }
+    .dashboard-title {
+      font-size: 1.5rem;
+    }
+  }
